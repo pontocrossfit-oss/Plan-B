@@ -148,6 +148,56 @@
     function resetDemoData(){state=structuredClone(DEFAULT_STATE);saveState();renderAuth()}
     function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
     renderTimer();renderRpeGrid();renderAuth();
-  </script>
+  /* === SUPABASE SYNC (PLAN-B) === */
+const SB_URL = 'https://yylcqjjpkmjxcmqjwovl.supabase.co';
+const SB_KEY = 'sb_publishable_SCaEOTyWrDVgXRCDOpxa9w_hSDIxyZG';
+const SB_ROW_ID = 'default';
+
+async function sbPull() {
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/plan_b_state?id=eq.${SB_ROW_ID}&select=payload`, {
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (rows && rows[0] && rows[0].payload && typeof rows[0].payload === 'object') {
+      state = rows[0].payload;
+      if (typeof saveState === 'function') {
+        localStorage.setItem('plan_b_state', JSON.stringify(state));
+      }
+      if (typeof renderBlocks === 'function') renderBlocks();
+      if (typeof renderAthletes === 'function') renderAthletes();
+      if (typeof renderFeedback === 'function') renderFeedback();
+    }
+  } catch (e) { console.warn('Sync pull error:', e); }
+}
+
+async function sbPush() {
+  try {
+    await fetch(`${SB_URL}/rest/v1/plan_b_state`, {
+      method: 'POST',
+      headers: {
+        apikey: SB_KEY,
+        Authorization: `Bearer ${SB_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({ id: SB_ROW_ID, payload: state, updated_at: new Date().toISOString() })
+    });
+  } catch (e) { console.warn('Sync push error:', e); }
+}
+
+['saveFeedback', 'toggleDone', 'addAthlete', 'saveProgram', 'resetDemoData'].forEach(fnName => {
+  if (typeof window[fnName] === 'function') {
+    const orig = window[fnName];
+    window[fnName] = function (...args) {
+      const out = orig.apply(this, args);
+      sbPush();
+      return out;
+    };
+  }
+});
+
+sbPull();</script>
 </body>
 </html>
