@@ -467,6 +467,7 @@ function resetTimer() {
 /* === RENDER: HOY === */
 function renderHoy() {
   const container = document.getElementById('tab-hoy');
+  if (container && !document.getElementById('warmup-abcd-box')) { const box = document.createElement('div'); box.id = 'warmup-abcd-box'; container.insertAdjacentElement('beforebegin', box); }.
   const w = getActiveWorkout();
   if (!w) {
     container.innerHTML = `<div class="card"><h3>Sin entrenamientos</h3><p>Aún no hay sesiones creadas.</p></div>`;
@@ -487,7 +488,7 @@ function renderHoy() {
           <p>Esta sesión se bloqueó automáticamente 6 horas después de marcarla como completada.</p>
           <p class="small-muted">Si necesitas volver a verla, pídele al Coach que la desbloquee.</p>
         </div>`;
-      container.innerHTML = '<div id="warmup-abcd-box"></div>' + statusHtml;
+      container.innerHTML = statusHtml;
       return;
     } else if (comp && comp.completedAt) {
       statusHtml = `<div class="small-muted" style="margin-bottom:8px;">
