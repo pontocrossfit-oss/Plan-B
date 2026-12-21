@@ -512,13 +512,27 @@ function renderHoy() {
       </div>
     </div>
 
-    <div class="card">
-      <div class="block"><div class="b-title">Bloque A</div><div class="b-body">${escapeHtml(w.blockA)}</div></div>
-      <div class="block"><div class="b-title">Bloque B</div><div class="b-body">${escapeHtml(w.blockB)}</div></div>
-      <div class="block"><div class="b-title">Bloque C</div><div class="b-body">${escapeHtml(w.blockC)}</div></div>
-      <div class="block"><div class="b-title">Bloque D</div><div class="b-body">${escapeHtml(w.blockD)}</div></div>
-      ${w.coachNotes ? `<div class="block" style="border-left-color:var(--warn);"><div class="b-title" style="color:var(--warn);">Notas del Coach</div><div class="b-body">${escapeHtml(w.coachNotes)}</div></div>` : ''}
-    </div>
+  <div class="card">
+  <div class="between" style="margin-bottom:8px;">
+    <div class="b-title" style="margin:0;">Calentamiento ABCD</div>
+    <span class="small">${['A','B','C','D'].filter(l => localStorage.getItem('planb_abcd_' + w.id + '_' + l) === '1').length}/4</span>
+  </div>
+  ${['A','B','C','D'].map((ltr) => {
+    const text = (w['block' + ltr] || '').trim();
+    if (!text) return '';
+    const checked = localStorage.getItem('planb_abcd_' + w.id + '_' + ltr) === '1';
+    return `
+      <label class="block" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAbcdBlock('${escapeHtml(w.id)}','${ltr}',this.checked)" />
+        <div>
+          <div class="b-title">Bloque ${ltr}</div>
+          <div style="${checked ? 'text-decoration:line-through;opacity:.7;' : ''}">${escapeHtml(text)}</div>
+        </div>
+      </label>
+    `;
+  }).join('')}
+  ${w.coachNotes ? `<div class="block" style="margin-top:8px;"><div class="b-title">Notas del coach</div>${escapeHtml(w.coachNotes)}</div>` : ''}
+</div>
 
     ${!isCoach ? `
       <div class="card">
@@ -847,6 +861,10 @@ async function installPWA() {
   await deferredPrompt.userChoice;
   deferredPrompt = null;
   document.getElementById('installBox')?.classList.add('hidden');
+}
+  function toggleAbcdBlock(workoutId, letter, isChecked) {
+  localStorage.setItem('planb_abcd_' + workoutId + '_' + letter, isChecked ? '1' : '0');
+  renderHoy();
 }
 </script>
 </body>
