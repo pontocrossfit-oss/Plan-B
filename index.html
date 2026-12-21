@@ -138,6 +138,12 @@
       <span id="syncDotLogin" class="sync-dot"></span><span id="syncTextLogin">Conectando con la nube...</span>
     </div>
   </div>
+     <div id="installBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+      <button id="installBtn" class="ok hidden" style="width:100%;" onclick="installPWA()">Instalar PLAN-B en tu móvil</button>
+      <p id="iosHint" class="hidden small-muted" style="margin:6px 0 0; color:var(--text);">
+        Para instalar en iPhone: pulsa <b>Compartir (⎋)</b> y elige <b>Añadir a pantalla de inicio</b>.
+      </p>
+    </div> 
 </div>
 
 <div id="appView" class="hidden">
@@ -812,6 +818,36 @@ function renderAll() {
 }
 
 sbPull();
+  /* === INSTALACIÓN PWA === */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+let deferredPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone) {
+    document.getElementById('installBox')?.classList.remove('hidden');
+    document.getElementById('installBtn')?.classList.remove('hidden');
+  }
+});
+
+if (isIos && !isStandalone) {
+  document.getElementById('installBox')?.classList.remove('hidden');
+  document.getElementById('iosHint')?.classList.remove('hidden');
+}
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBox')?.classList.add('hidden');
+}
 </script>
 </body>
 </html>
