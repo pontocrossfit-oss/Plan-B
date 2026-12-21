@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PLAN-B" />
+  <title>PLAN-B</title>
+  <style>
+    :root{--bg:#0B0D10;--surface:#14181F;--surface-2:#1B202A;--text:#FFFFFF;--muted:#9AA3B2;--accent:#FF5A1F;--border:#262C38}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(11,13,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .pill{background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .container{padding:16px;max-width:680px;margin:0 auto}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+    .card-accent{border-color:var(--accent)}
+    h1,h2,h3{margin:0 0 8px}
+    p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+    .row{display:flex;gap:10px;align-items:center}
+    .btn{width:100%;border:0;border-radius:12px;padding:13px 14px;font-weight:700;font-size:15px;cursor:pointer;background:var(--accent);color:#fff}
+    .btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+    .btn-sm{width:auto;padding:8px 12px;font-size:13px;border-radius:10px}
+    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px;margin-bottom:10px}
+    .timer{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--accent);margin:6px 0 12px}
+    .block{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:12px}
+    .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .item:last-child{border-bottom:0}
+    .check{width:22px;height:22px;accent-color:var(--accent)}
+    .nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
+    .nav button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;padding:6px 2px;cursor:pointer}
+    .nav button.active{color:var(--accent)}
+    .hidden{display:none!important}
+    .rpe-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+    .rpe-btn{padding:10px 0;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:800;cursor:pointer}
+    .rpe-btn.selected{background:var(--accent);border-color:var(--accent)}
+    .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,90,31,.16);color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4L56 14V34C56 47 45 56 32 60C19 56 8 47 8 34V14L32 4Z" fill="#14181F" stroke="#FF5A1F" stroke-width="4"/>
+        <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900" font-family="sans-serif">B</text>
+      </svg>
+      <span>PLAN-B</span>
+    </div>
+    <div class="row">
+      <span id="roleBadge" class="pill">Invitado</span>
+      <button id="logoutBtn" class="pill hidden" onclick="logout()">Salir</button>
+    </div>
+  </header>
+  <main id="loginView" class="container">
+    <div class="card card-accent">
+      <h2>Acceso Atleta</h2>
+      <p>Entra rápido con tu nombre para ver el bloque del día y registrar tu RPE.</p>
+      <input id="athleteNameInput" placeholder="Tu nombre (ej. Carlos)" />
+      <button class="btn" onclick="loginAthlete()">Entrar como Atleta</button>
+    </div>
+    <div class="card">
+      <h2>Acceso Coach</h2>
+      <p>PIN por defecto: <strong>1234</strong></p>
+      <input id="coachPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (1234)" />
+      <button class="btn btn-ghost" onclick="loginCoach()">Entrar como Coach</button>
+    </div>
+  </main>
+  <main id="appView" class="container hidden">
+    <section id="tab-today">
+      <div class="card card-accent">
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge">SESIÓN ACTIVA</span>
+          <span id="activeAthleteLabel" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <h2 style="margin-top:8px;">Flujo A · B · C · D</h2>
+        <div id="timerDisplay" class="timer">00:00</div>
+        <div class="row">
+          <button class="btn btn-sm" onclick="toggleTimer()" id="timerToggleBtn">Iniciar</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetTimer()">Reiniciar</button>
+        </div>
+      </div>
+      <div id="blocksContainer"></div>
+      <div class="card">
+        <h3>Feedback RPE (1–10)</h3>
+        <p>¿Cómo de dura ha sido la sesión hoy?</p>
+        <div id="rpeGrid" class="rpe-grid"></div>
+        <textarea id="rpeNote" rows="2" placeholder="Nota opcional (molestias, sensaciones...)"></textarea>
+        <button class="btn" onclick="saveFeedback()">Guardar Feedback</button>
+        <p id="feedbackStatus" style="margin-top:8px;color:#4ade80;"></p>
+      </div>
+    </section>    <section id="tab-athletes" class="hidden">
+      <div class="card"><h2>Atletas</h2><div id="athletesList"></div></div>
+      <div id="coachAthleteForm" class="card hidden">
+        <h3>Añadir Atleta</h3>
+        <input id="newAthleteName" placeholder="Nombre del atleta" />
+        <input id="newAthleteGroup" placeholder="Turno (ej. 19:30)" />
+        <button class="btn" onclick="addAthlete()">Guardar Atleta</button>
+      </div>
+    </section>
+    <section id="tab-program" class="hidden">
+      <div class="card">
+        <h2>Editar Flujo A-B-C-D</h2>
+        <p id="programHint">Solo el Coach puede editar.</p>
+        <input id="progA" /><input id="progB" /><input id="progC" /><input id="progD" />
+        <button id="saveProgBtn" class="btn hidden" onclick="saveProgram()">Guardar Programación</button>
+      </div>
+    </section>
+    <section id="tab-settings" class="hidden">
+      <div class="card"><h2>Feedback Recibido</h2><div id="feedbackList"></div></div>
+      <div class="card">
+        <h2>Datos Locales</h2>
+        <button class="btn btn-ghost" onclick="resetDemoData()">Restaurar datos</button>
+      </div>
+    </section>
+  </main>
+  <nav id="bottomNav" class="nav hidden">
+    <button class="active" data-tab="today" onclick="switchTab('today')">Hoy</button>
+    <button data-tab="athletes" onclick="switchTab('athletes')">Atletas</button>
+    <button data-tab="program" onclick="switchTab('program')">Bloques</button>
+    <button data-tab="settings" onclick="switchTab('settings')">Ajustes</button>
+  </nav>
+  <script>
+    const STORAGE_KEY='planb_pwa_v1',COACH_PIN='1234';
+    const DEFAULT_STATE={session:null,program:{A:'Movilidad + KB Swing',B:'Peso muerto 5x5',C:'AMRAP 12min',D:'Estiramiento 5 min'},athletes:[{name:'Marta',group:'18:30',done:false}],feedback:[]};
+    let state=loadState(),selectedRpe=7,timerSeconds=0,timerInterval=null;
+    function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);return r?{...DEFAULT_STATE,...JSON.parse(r)}:structuredClone(DEFAULT_STATE)}catch{return structuredClone(DEFAULT_STATE)}}
+    function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}}
+    function loginAthlete(){const n=document.getElementById('athleteNameInput').value.trim()||'Atleta';state.session={role:'athlete',name:n};if(!state.athletes.some(a=>a.name.toLowerCase()===n.toLowerCase()))state.athletes.push({name:n,group:'General',done:false});saveState();renderAuth()}
+    function loginCoach(){const p=document.getElementById('coachPinInput').value.trim();if(p!==COACH_PIN){alert('PIN incorrecto. Usa 1234.');return}state.session={role:'coach',name:'Coach'};saveState();renderAuth()}
+    function logout(){state.session=null;saveState();renderAuth()}
+    function renderAuth(){const l=Boolean(state.session);document.getElementById('loginView').classList.toggle('hidden',l);document.getElementById('appView').classList.toggle('hidden',!l);document.getElementById('bottomNav').classList.toggle('hidden',!l);document.getElementById('logoutBtn').classList.toggle('hidden',!l);if(!l){document.getElementById('roleBadge').textContent='Invitado';return}const c=state.session.role==='coach';document.getElementById('roleBadge').textContent=c?'Coach':'Atleta';document.getElementById('activeAthleteLabel').textContent=state.session.name;document.getElementById('coachAthleteForm').classList.toggle('hidden',!c);document.getElementById('saveProgBtn').classList.toggle('hidden',!c);['A','B','C','D'].forEach(k=>{const e=document.getElementById('prog'+k);e.value=state.program[k];e.disabled=!c});renderBlocks();renderAthletes();renderFeedback()}
+    function switchTab(t){['today','athletes','program','settings'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+    function toggleTimer(){const b=document.getElementById('timerToggleBtn');if(timerInterval){clearInterval(timerInterval);timerInterval=null;b.textContent='Reanudar'}else{timerInterval=setInterval(()=>{timerSeconds++;renderTimer()},1000);b.textContent='Pausar'}}
+    function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerSeconds=0;document.getElementById('timerToggleBtn').textContent='Iniciar';renderTimer()}
+    function renderTimer(){const m=String(Math.floor(timerSeconds/60)).padStart(2,'0'),s=String(timerSeconds%60).padStart(2,'0');document.getElementById('timerDisplay').textContent=`${m}:${s}`}
+    function renderBlocks(){document.getElementById('blocksContainer').innerHTML=['A','B','C','D'].map(k=>`<div class="card"><div class="block"><span class="badge">BLOQUE ${k}</span><p style="color:#fff;margin-top:6px;margin-bottom:0;">${escapeHtml(state.program[k])}</p></div></div>`).join('')}
+    function renderRpeGrid(){document.getElementById('rpeGrid').innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>`<button type="button" class="rpe-btn ${n===selectedRpe?'selected':''}" onclick="selectRpe(${n})">${n}</button>`).join('')}
+    function selectRpe(n){selectedRpe=n;renderRpeGrid()}
+    function saveFeedback(){const n=document.getElementById('rpeNote').value.trim();state.feedback.unshift({athlete:state.session?.name||'Atleta',rpe:selectedRpe,note:n,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});document.getElementById('rpeNote').value='';saveState();renderFeedback();document.getElementById('feedbackStatus').textContent=`Guardado: RPE ${selectedRpe}/10`}
+    function renderAthletes(){const c=state.session?.role==='coach';document.getElementById('athletesList').innerHTML=state.athletes.map((a,i)=>`<div class="item"><div><strong>${escapeHtml(a.name)}</strong><div style="font-size:12px;color:var(--muted);">${escapeHtml(a.group)}</div></div><input type="checkbox" class="check" ${a.done?'checked':''} ${!c?'disabled':''} onchange="toggleDone(${i})"/></div>`).join('')||'<p>Sin atletas.</p>'}
+    function toggleDone(i){state.athletes[i].done=!state.athletes[i].done;saveState()}
+    function addAthlete(){const n=document.getElementById('newAthleteName').value.trim(),g=document.getElementById('newAthleteGroup').value.trim()||'General';if(!n)return;state.athletes.push({name:n,group:g,done:false});document.getElementById('newAthleteName').value='';document.getElementById('newAthleteGroup').value='';saveState();renderAthletes()}
+    function saveProgram(){['A','B','C','D'].forEach(k=>{state.program[k]=document.getElementById('prog'+k).value.trim()||DEFAULT_STATE.program[k]});saveState();renderBlocks();alert('Programación guardada.')}
+    function renderFeedback(){document.getElementById('feedbackList').innerHTML=state.feedback.map(f=>`<div class="item"><div><strong>${escapeHtml(f.athlete)}</strong> · <span class="badge">RPE ${f.rpe}</span><div style="font-size:12px;color:var(--muted);">${escapeHtml(f.note||'Sin nota')}</div></div><span style="font-size:12px;color:var(--muted);">${escapeHtml(f.time)}</span></div>`).join('')||'<p>Sin feedbacks.</p>'}
+    function resetDemoData(){state=structuredClone(DEFAULT_STATE);saveState();renderAuth()}
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+    renderTimer();renderRpeGrid();renderAuth();
+  </script>
+</body>
+</html>
