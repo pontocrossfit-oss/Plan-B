@@ -3,178 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B0D10" />
+  <title>PLAN-B</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="PLAN-B" />
-  <title>PLAN-B</title>
+  <meta name="theme-color" content="#0b0c10" />
   <style>
-    :root{--bg:#0B0D10;--surface:#14181F;--surface-2:#1B202A;--text:#FFFFFF;--muted:#9AA3B2;--accent:#FF5A1F;--border:#262C38}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
-    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(11,13,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-    .pill{background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600}
-    .container{padding:16px;max-width:680px;margin:0 auto}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
-    .card-accent{border-color:var(--accent)}
-    h1,h2,h3{margin:0 0 8px}
-    p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
-    .row{display:flex;gap:10px;align-items:center}
-    .btn{width:100%;border:0;border-radius:12px;padding:13px 14px;font-weight:700;font-size:15px;cursor:pointer;background:var(--accent);color:#fff}
-    .btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-    .btn-sm{width:auto;padding:8px 12px;font-size:13px;border-radius:10px}
-    input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px;margin-bottom:10px}
-    .timer{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--accent);margin:6px 0 12px}
-    .block{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:12px}
-    .item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
-    .item:last-child{border-bottom:0}
-    .check{width:22px;height:22px;accent-color:var(--accent)}
-    .nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
-    .nav button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;padding:6px 2px;cursor:pointer}
-    .nav button.active{color:var(--accent)}
-    .hidden{display:none!important}
-    .rpe-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
-    .rpe-btn{padding:10px 0;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:800;cursor:pointer}
-    .rpe-btn.selected{background:var(--accent);border-color:var(--accent)}
-    .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,90,31,.16);color:var(--accent)}
+    :root {
+      --bg: #0b0c10;
+      --card: #141720;
+      --card-2: #1b1f2b;
+      --border: #262c3d;
+      --accent: #ff5c28;
+      --accent-soft: rgba(255, 92, 40, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.5px; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 900;
+    }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 6px 10px;
+      border-radius: 999px; background: var(--card-2);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 14px 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    }
+    .card.highlight { border-color: var(--accent); background: linear-gradient(180deg, rgba(255,92,40,0.08), var(--card)); }
+    .label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.7px; color: var(--accent); margin-bottom: 6px;
+    }
+    h2 { margin: 0 0 8px; font-size: 20px; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .timer { font-size: 42px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; margin: 6px 0 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    button {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.ok { background: rgba(34,197,94,0.16); border-color: var(--ok); color: #86efac; }
+    button.danger { background: rgba(239,68,68,0.14); border-color: var(--danger); color: #fca5a5; }
+    button.small { padding: 6px 10px; font-size: 12px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input, textarea, select {
+      width: 100%; background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .block {
+      background: var(--card-2); border-left: 3px solid var(--accent);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .block .b-title { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .block .b-body { font-size: 14px; white-space: pre-wrap; line-height: 1.45; }
+    .rpe-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .rpe-btn { padding: 10px 0; text-align: center; font-weight: 800; }
+    .rpe-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .badge.ok { background: rgba(34,197,94,0.16); color: #86efac; }
+    .badge.lock { background: rgba(239,68,68,0.16); color: #fca5a5; }
+    .badge.open { background: rgba(255,92,40,0.16); color: #fdba74; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(11, 12, 16, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav button {
+      background: transparent; border: 0; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 6px 10px;
+    }
+    .nav button.active { color: var(--accent); }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+      margin-right: 4px; background: var(--warn);
+    }
+    .sync-dot.ok { background: var(--ok); }
+    .sync-dot.err { background: var(--danger); }
+    .hidden { display: none !important; }
+    .login-wrap { max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    .small-muted { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header class="topbar">
+
+<div id="loginView" class="login-wrap hidden">
+  <div class="card highlight" style="text-align:center; padding: 24px 18px;">
+    <div class="logo" style="margin: 0 auto 10px; width: 42px; height: 42px; font-size: 20px;">B</div>
+    <h2>PLAN-B</h2>
+    <p>Accede con tu usuario y PIN</p>
+    <select id="loginUser"></select>
+    <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN" />
+    <button class="primary" style="width:100%;" onclick="handleLogin()">Entrar</button>
+    <p id="loginErr" style="color:var(--danger); margin-top:10px; font-size:13px;"></p>
+    <div class="small-muted" style="margin-top:14px;">
+      <span id="syncDotLogin" class="sync-dot"></span><span id="syncTextLogin">Conectando con la nube...</span>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <header>
     <div class="brand">
-      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 4L56 14V34C56 47 45 56 32 60C19 56 8 47 8 34V14L32 4Z" fill="#14181F" stroke="#FF5A1F" stroke-width="4"/>
-        <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900" font-family="sans-serif">B</text>
-      </svg>
-      <span>PLAN-B</span>
+      <div class="logo">B</div>
+      <div>
+        <div>PLAN-B</div>
+        <div class="small-muted" style="font-size:10px; font-weight:600;">
+          <span id="syncDot" class="sync-dot"></span><span id="syncText">Sincronizado</span>
+        </div>
+      </div>
     </div>
     <div class="row">
-      <span id="roleBadge" class="pill">Invitado</span>
-      <button id="logoutBtn" class="pill hidden" onclick="logout()">Salir</button>
+      <span id="rolePill" class="pill">Coach</span>
+      <button class="small" onclick="logout()">Salir</button>
     </div>
   </header>
-  <main id="loginView" class="container">
-    <div class="card card-accent">
-      <h2>Acceso Atleta</h2>
-      <p>Entra rápido con tu nombre para ver el bloque del día y registrar tu RPE.</p>
-      <input id="athleteNameInput" placeholder="Tu nombre (ej. Carlos)" />
-      <button class="btn" onclick="loginAthlete()">Entrar como Atleta</button>
-    </div>
-    <div class="card">
-      <h2>Acceso Coach</h2>
-      <p>PIN por defecto: <strong>1234</strong></p>
-      <input id="coachPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (1234)" />
-      <button class="btn btn-ghost" onclick="loginCoach()">Entrar como Coach</button>
-    </div>
+
+  <main class="container">
+    <!-- HOY / SESIÓN ACTIVA -->
+    <section id="tab-hoy"></section>
+
+    <!-- SEMANA (TITULARES) -->
+    <section id="tab-semana" class="hidden"></section>
+
+    <!-- ATLETAS (SOLO COACH) -->
+    <section id="tab-atletas" class="hidden"></section>
+
+    <!-- ENTRENAMIENTOS / BLOQUES (SOLO COACH) -->
+    <section id="tab-bloques" class="hidden"></section>
+
+    <!-- AJUSTES (SOLO COACH) -->
+    <section id="tab-ajustes" class="hidden"></section>
   </main>
-  <main id="appView" class="container hidden">
-    <section id="tab-today">
-      <div class="card card-accent">
-        <div class="row" style="justify-content:space-between;">
-          <span class="badge">SESIÓN ACTIVA</span>
-          <span id="activeAthleteLabel" style="font-size:12px;color:var(--muted);"></span>
-        </div>
-        <h2 style="margin-top:8px;">Flujo A · B · C · D</h2>
-        <div id="timerDisplay" class="timer">00:00</div>
-        <div class="row">
-          <button class="btn btn-sm" onclick="toggleTimer()" id="timerToggleBtn">Iniciar</button>
-          <button class="btn btn-ghost btn-sm" onclick="resetTimer()">Reiniciar</button>
-        </div>
-      </div>
-      <div id="blocksContainer"></div>
-      <div class="card">
-        <h3>Feedback RPE (1–10)</h3>
-        <p>¿Cómo de dura ha sido la sesión hoy?</p>
-        <div id="rpeGrid" class="rpe-grid"></div>
-        <textarea id="rpeNote" rows="2" placeholder="Nota opcional (molestias, sensaciones...)"></textarea>
-        <button class="btn" onclick="saveFeedback()">Guardar Feedback</button>
-        <p id="feedbackStatus" style="margin-top:8px;color:#4ade80;"></p>
-      </div>
-    </section>    <section id="tab-athletes" class="hidden">
-      <div class="card"><h2>Atletas</h2><div id="athletesList"></div></div>
-      <div id="coachAthleteForm" class="card hidden">
-        <h3>Añadir Atleta</h3>
-        <input id="newAthleteName" placeholder="Nombre del atleta" />
-        <input id="newAthleteGroup" placeholder="Turno (ej. 19:30)" />
-        <button class="btn" onclick="addAthlete()">Guardar Atleta</button>
-      </div>
-    </section>
-    <section id="tab-program" class="hidden">
-      <div class="card">
-        <h2>Editar Flujo A-B-C-D</h2>
-        <p id="programHint">Solo el Coach puede editar.</p>
-        <input id="progA" /><input id="progB" /><input id="progC" /><input id="progD" />
-        <button id="saveProgBtn" class="btn hidden" onclick="saveProgram()">Guardar Programación</button>
-      </div>
-    </section>
-    <section id="tab-settings" class="hidden">
-      <div class="card"><h2>Feedback Recibido</h2><div id="feedbackList"></div></div>
-      <div class="card">
-        <h2>Datos Locales</h2>
-        <button class="btn btn-ghost" onclick="resetDemoData()">Restaurar datos</button>
-      </div>
-    </section>
-  </main>
-  <nav id="bottomNav" class="nav hidden">
-    <button class="active" data-tab="today" onclick="switchTab('today')">Hoy</button>
-    <button data-tab="athletes" onclick="switchTab('athletes')">Atletas</button>
-    <button data-tab="program" onclick="switchTab('program')">Bloques</button>
-    <button data-tab="settings" onclick="switchTab('settings')">Ajustes</button>
-  </nav>
-  <script>
-    const STORAGE_KEY='planb_pwa_v1',COACH_PIN='1234';
-    const DEFAULT_STATE={session:null,program:{A:'Movilidad + KB Swing',B:'Peso muerto 5x5',C:'AMRAP 12min',D:'Estiramiento 5 min'},athletes:[{name:'Marta',group:'18:30',done:false}],feedback:[]};
-    let state=loadState(),selectedRpe=7,timerSeconds=0,timerInterval=null;
-    function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);return r?{...DEFAULT_STATE,...JSON.parse(r)}:structuredClone(DEFAULT_STATE)}catch{return structuredClone(DEFAULT_STATE)}}
-    function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}}
-    function loginAthlete(){const n=document.getElementById('athleteNameInput').value.trim()||'Atleta';state.session={role:'athlete',name:n};if(!state.athletes.some(a=>a.name.toLowerCase()===n.toLowerCase()))state.athletes.push({name:n,group:'General',done:false});saveState();renderAuth()}
-    function loginCoach(){const p=document.getElementById('coachPinInput').value.trim();if(p!==COACH_PIN){alert('PIN incorrecto. Usa 1234.');return}state.session={role:'coach',name:'Coach'};saveState();renderAuth()}
-    function logout(){state.session=null;saveState();renderAuth()}
-    function renderAuth(){const l=Boolean(state.session);document.getElementById('loginView').classList.toggle('hidden',l);document.getElementById('appView').classList.toggle('hidden',!l);document.getElementById('bottomNav').classList.toggle('hidden',!l);document.getElementById('logoutBtn').classList.toggle('hidden',!l);if(!l){document.getElementById('roleBadge').textContent='Invitado';return}const c=state.session.role==='coach';document.getElementById('roleBadge').textContent=c?'Coach':'Atleta';document.getElementById('activeAthleteLabel').textContent=state.session.name;document.getElementById('coachAthleteForm').classList.toggle('hidden',!c);document.getElementById('saveProgBtn').classList.toggle('hidden',!c);['A','B','C','D'].forEach(k=>{const e=document.getElementById('prog'+k);e.value=state.program[k];e.disabled=!c});renderBlocks();renderAthletes();renderFeedback()}
-    function switchTab(t){['today','athletes','program','settings'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
-    function toggleTimer(){const b=document.getElementById('timerToggleBtn');if(timerInterval){clearInterval(timerInterval);timerInterval=null;b.textContent='Reanudar'}else{timerInterval=setInterval(()=>{timerSeconds++;renderTimer()},1000);b.textContent='Pausar'}}
-    function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerSeconds=0;document.getElementById('timerToggleBtn').textContent='Iniciar';renderTimer()}
-    function renderTimer(){const m=String(Math.floor(timerSeconds/60)).padStart(2,'0'),s=String(timerSeconds%60).padStart(2,'0');document.getElementById('timerDisplay').textContent=`${m}:${s}`}
-    function renderBlocks(){document.getElementById('blocksContainer').innerHTML=['A','B','C','D'].map(k=>`<div class="card"><div class="block"><span class="badge">BLOQUE ${k}</span><p style="color:#fff;margin-top:6px;margin-bottom:0;">${escapeHtml(state.program[k])}</p></div></div>`).join('')}
-    function renderRpeGrid(){document.getElementById('rpeGrid').innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>`<button type="button" class="rpe-btn ${n===selectedRpe?'selected':''}" onclick="selectRpe(${n})">${n}</button>`).join('')}
-    function selectRpe(n){selectedRpe=n;renderRpeGrid()}
-    function saveFeedback(){const n=document.getElementById('rpeNote').value.trim();state.feedback.unshift({athlete:state.session?.name||'Atleta',rpe:selectedRpe,note:n,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});document.getElementById('rpeNote').value='';saveState();renderFeedback();document.getElementById('feedbackStatus').textContent=`Guardado: RPE ${selectedRpe}/10`}
-    function renderAthletes(){const c=state.session?.role==='coach';document.getElementById('athletesList').innerHTML=state.athletes.map((a,i)=>`<div class="item"><div><strong>${escapeHtml(a.name)}</strong><div style="font-size:12px;color:var(--muted);">${escapeHtml(a.group)}</div></div><input type="checkbox" class="check" ${a.done?'checked':''} ${!c?'disabled':''} onchange="toggleDone(${i})"/></div>`).join('')||'<p>Sin atletas.</p>'}
-    function toggleDone(i){state.athletes[i].done=!state.athletes[i].done;saveState()}
-    function addAthlete(){const n=document.getElementById('newAthleteName').value.trim(),g=document.getElementById('newAthleteGroup').value.trim()||'General';if(!n)return;state.athletes.push({name:n,group:g,done:false});document.getElementById('newAthleteName').value='';document.getElementById('newAthleteGroup').value='';saveState();renderAthletes()}
-    function saveProgram(){['A','B','C','D'].forEach(k=>{state.program[k]=document.getElementById('prog'+k).value.trim()||DEFAULT_STATE.program[k]});saveState();renderBlocks();alert('Programación guardada.')}
-    function renderFeedback(){document.getElementById('feedbackList').innerHTML=state.feedback.map(f=>`<div class="item"><div><strong>${escapeHtml(f.athlete)}</strong> · <span class="badge">RPE ${f.rpe}</span><div style="font-size:12px;color:var(--muted);">${escapeHtml(f.note||'Sin nota')}</div></div><span style="font-size:12px;color:var(--muted);">${escapeHtml(f.time)}</span></div>`).join('')||'<p>Sin feedbacks.</p>'}
-    function resetDemoData(){state=structuredClone(DEFAULT_STATE);saveState();renderAuth()}
-    function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-    renderTimer();renderRpeGrid();renderAuth();
-  /* === SUPABASE SYNC (PLAN-B) === */
+
+  <nav class="nav" id="bottomNav"></nav>
+</div>
+
+<script>
+/* === SUPABASE CONFIG === */
 const SB_URL = 'https://yylcqjjpkmjxcmqjwovl.supabase.co';
 const SB_KEY = 'sb_publishable_SCaEOTyWrDVgXRCDOpxa9w_hSDIxyZG';
 const SB_ROW_ID = 'default';
+const LOCK_HOURS = 6;
+const LOCK_MS = LOCK_HOURS * 60 * 60 * 1000;
+
+/* === ESTADO POR DEFECTO === */
+function defaultState() {
+  const today = new Date().toISOString().slice(0, 10);
+  return {
+    coachPin: '8921',
+    athletes: [
+      { id: 'ath_1', name: 'Atleta Demo', pin: '1111' }
+    ],
+    workouts: [
+      {
+        id: 'w_1',
+        date: today,
+        title: 'Flujo A · B · C · D',
+        subtitle: 'Movilidad + Peso muerto + AMRAP',
+        blockA: 'Movilidad + KB Swing',
+        blockB: 'Peso muerto 5x5',
+        blockC: 'AMRAP 12min',
+        blockD: 'Estiramiento 5 min',
+        coachNotes: 'Mantener técnica limpia en peso muerto.'
+      }
+    ],
+    // completions[athleteId][workoutId] = { completedAt: timestamp, rpe: number, note: string, unlockedByCoach: bool }
+    completions: {}
+  };
+}
+
+let state = defaultState();
+let session = JSON.parse(localStorage.getItem('plan_b_session') || 'null'); // { role: 'coach'|'athlete', id, name }
+let activeTab = 'hoy';
+let selectedWorkoutId = null;
+
+// Cronómetro
+let timerSec = 0;
+let timerInt = null;
+
+/* === SUPABASE SYNC === */
+function setSyncStatus(mode, text) {
+  ['syncDot', 'syncDotLogin'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'sync-dot ' + (mode === 'ok' ? 'ok' : mode === 'err' ? 'err' : '');
+  });
+  ['syncText', 'syncTextLogin'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  });
+}
+
+function saveLocal() {
+  localStorage.setItem('plan_b_state', JSON.stringify(state));
+}
 
 async function sbPull() {
   try {
+    setSyncStatus('wait', 'Sincronizando...');
     const res = await fetch(`${SB_URL}/rest/v1/plan_b_state?id=eq.${SB_ROW_ID}&select=payload`, {
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
     });
-    if (!res.ok) return;
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const rows = await res.json();
-    if (rows && rows[0] && rows[0].payload && typeof rows[0].payload === 'object') {
+    if (rows && rows[0] && rows[0].payload && typeof rows[0].payload === 'object' && rows[0].payload.workouts) {
       state = rows[0].payload;
-      if (typeof saveState === 'function') {
-        localStorage.setItem('plan_b_state', JSON.stringify(state));
+      if (!state.coachPin) state.coachPin = '8921';
+      if (!state.athletes) state.athletes = [];
+      if (!state.workouts) state.workouts = [];
+      if (!state.completions) state.completions = {};
+      saveLocal();
+    } else {
+      const local = localStorage.getItem('plan_b_state');
+      if (local) {
+        try {
+          const parsed = JSON.parse(local);
+          if (parsed && parsed.workouts) state = parsed;
+        } catch (_) {}
       }
-      if (typeof renderBlocks === 'function') renderBlocks();
-      if (typeof renderAthletes === 'function') renderAthletes();
-      if (typeof renderFeedback === 'function') renderFeedback();
     }
-  } catch (e) { console.warn('Sync pull error:', e); }
+    setSyncStatus('ok', 'Nube conectada');
+  } catch (e) {
+    console.warn('Pull error:', e);
+    const local = localStorage.getItem('plan_b_state');
+    if (local) {
+      try {
+        const parsed = JSON.parse(local);
+        if (parsed && parsed.workouts) state = parsed;
+      } catch (_) {}
+    }
+    setSyncStatus('err', 'Modo sin conexión');
+  }
+  renderAll();
 }
 
 async function sbPush() {
+  saveLocal();
   try {
-    await fetch(`${SB_URL}/rest/v1/plan_b_state`, {
+    setSyncStatus('wait', 'Guardando...');
+    const res = await fetch(`${SB_URL}/rest/v1/plan_b_state`, {
       method: 'POST',
       headers: {
         apikey: SB_KEY,
@@ -184,20 +288,528 @@ async function sbPush() {
       },
       body: JSON.stringify({ id: SB_ROW_ID, payload: state, updated_at: new Date().toISOString() })
     });
-  } catch (e) { console.warn('Sync push error:', e); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setSyncStatus('ok', 'Guardado en la nube');
+  } catch (e) {
+    console.warn('Push error:', e);
+    setSyncStatus('err', 'Error al sincronizar');
+  }
 }
 
-['saveFeedback', 'toggleDone', 'addAthlete', 'saveProgram', 'resetDemoData'].forEach(fnName => {
-  if (typeof window[fnName] === 'function') {
-    const orig = window[fnName];
-    window[fnName] = function (...args) {
-      const out = orig.apply(this, args);
-      sbPush();
-      return out;
-    };
-  }
-});
+/* === UTILIDADES === */
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
 
-sbPull();</script>
+function getSortedWorkouts() {
+  return [...state.workouts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+
+function getActiveWorkout() {
+  const list = getSortedWorkouts();
+  if (!list.length) return null;
+  if (selectedWorkoutId) {
+    const found = list.find(w => w.id === selectedWorkoutId);
+    if (found) return found;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  return list.find(w => w.date === today) || list[0];
+}
+
+function getCompletion(athleteId, workoutId) {
+  return (state.completions[athleteId] && state.completions[athleteId][workoutId]) || null;
+}
+
+function isLockedForAthlete(athleteId, workoutId) {
+  const comp = getCompletion(athleteId, workoutId);
+  if (!comp || !comp.completedAt || comp.unlockedByCoach) return { locked: false, remainingMs: 0 };
+  const elapsed = Date.now() - comp.completedAt;
+  if (elapsed >= LOCK_MS) return { locked: true, remainingMs: 0 };
+  return { locked: false, remainingMs: LOCK_MS - elapsed };
+}
+
+function formatMs(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  return `${h}h ${m}m`;
+}
+
+function formatTimer(s) {
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+/* === LOGIN === */
+function renderLoginUsers() {
+  const sel = document.getElementById('loginUser');
+  if (!sel) return;
+  const opts = [`<option value="coach">Coach (Entrenador)</option>`];
+  state.athletes.forEach(a => {
+    opts.push(`<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`);
+  });
+  sel.innerHTML = opts.join('');
+}
+
+function handleLogin() {
+  const userVal = document.getElementById('loginUser').value;
+  const pin = document.getElementById('loginPin').value.trim();
+  const err = document.getElementById('loginErr');
+  err.textContent = '';
+
+  if (userVal === 'coach') {
+    if (pin === String(state.coachPin)) {
+      session = { role: 'coach', id: 'coach', name: 'Coach' };
+      localStorage.setItem('plan_b_session', JSON.stringify(session));
+      document.getElementById('loginPin').value = '';
+      activeTab = 'hoy';
+      renderAll();
+    } else {
+      err.textContent = 'PIN de Coach incorrecto.';
+    }
+    return;
+  }
+
+  const ath = state.athletes.find(a => a.id === userVal);
+  if (ath && pin === String(ath.pin)) {
+    session = { role: 'athlete', id: ath.id, name: ath.name };
+    localStorage.setItem('plan_b_session', JSON.stringify(session));
+    document.getElementById('loginPin').value = '';
+    activeTab = 'hoy';
+    renderAll();
+  } else {
+    err.textContent = 'PIN de atleta incorrecto.';
+  }
+}
+
+function logout() {
+  session = null;
+  localStorage.removeItem('plan_b_session');
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  renderAll();
+}
+
+/* === NAVEGACIÓN === */
+function switchTab(tab) {
+  activeTab = tab;
+  renderNav();
+  ['hoy', 'semana', 'atletas', 'bloques', 'ajustes'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'hoy') renderHoy();
+  if (tab === 'semana') renderSemana();
+  if (tab === 'atletas') renderAtletas();
+  if (tab === 'bloques') renderBloques();
+  if (tab === 'ajustes') renderAjustes();
+}
+
+function renderNav() {
+  const nav = document.getElementById('bottomNav');
+  if (!session) return;
+  const items = session.role === 'coach'
+    ? [
+        { id: 'hoy', label: 'Hoy' },
+        { id: 'semana', label: 'Semana' },
+        { id: 'atletas', label: 'Atletas' },
+        { id: 'bloques', label: 'Bloques' },
+        { id: 'ajustes', label: 'Ajustes' }
+      ]
+    : [
+        { id: 'hoy', label: 'Hoy' },
+        { id: 'semana', label: 'Semana' }
+      ];
+  nav.innerHTML = items.map(it =>
+    `<button class="${activeTab === it.id ? 'active' : ''}" onclick="switchTab('${it.id}')">${it.label}</button>`
+  ).join('');
+}
+
+/* === CRONÓMETRO === */
+function toggleTimer() {
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+  } else {
+    timerInt = setInterval(() => {
+      timerSec++;
+      const el = document.getElementById('timerVal');
+      if (el) el.textContent = formatTimer(timerSec);
+    }, 1000);
+  }
+  const btn = document.getElementById('timerBtn');
+  if (btn) btn.textContent = timerInt ? 'Pausar' : 'Iniciar';
+}
+
+function resetTimer() {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  timerSec = 0;
+  const el = document.getElementById('timerVal');
+  if (el) el.textContent = '00:00';
+  const btn = document.getElementById('timerBtn');
+  if (btn) btn.textContent = 'Iniciar';
+}
+
+/* === RENDER: HOY === */
+function renderHoy() {
+  const container = document.getElementById('tab-hoy');
+  const w = getActiveWorkout();
+  if (!w) {
+    container.innerHTML = `<div class="card"><h3>Sin entrenamientos</h3><p>Aún no hay sesiones creadas.</p></div>`;
+    return;
+  }
+
+  const isCoach = session.role === 'coach';
+  const comp = !isCoach ? getCompletion(session.id, w.id) : null;
+  const lockInfo = !isCoach ? isLockedForAthlete(session.id, w.id) : { locked: false, remainingMs: 0 };
+
+  let statusHtml = '';
+  if (!isCoach) {
+    if (lockInfo.locked) {
+      statusHtml = `
+        <div class="card" style="border-color:var(--danger);">
+          <span class="badge lock">Sesión bloqueada</span>
+          <h3 style="margin-top:8px;">${escapeHtml(w.title)}</h3>
+          <p>Esta sesión se bloqueó automáticamente 6 horas después de marcarla como completada.</p>
+          <p class="small-muted">Si necesitas volver a verla, pídele al Coach que la desbloquee.</p>
+        </div>`;
+      container.innerHTML = statusHtml;
+      return;
+    } else if (comp && comp.completedAt) {
+      statusHtml = `<div class="small-muted" style="margin-bottom:8px;">
+        <span class="badge ok">Completada</span>
+        ${comp.unlockedByCoach ? ' · Desbloqueada por Coach' : ` · Se bloqueará en ${formatMs(lockInfo.remainingMs)}`}
+      </div>`;
+    } else {
+      statusHtml = `<div class="small-muted" style="margin-bottom:8px;"><span class="badge open">Disponible</span> · ${escapeHtml(w.date)}</div>`;
+    }
+  }
+
+  const currentRpe = comp && comp.rpe ? comp.rpe : 0;
+  const currentNote = comp && comp.note ? comp.note : '';
+
+  container.innerHTML = `
+    <div class="card highlight">
+      ${statusHtml}
+      <div class="between">
+        <div>
+          <div class="label">Sesión activa · ${escapeHtml(w.date)}</div>
+          <h2>${escapeHtml(w.title)}</h2>
+        </div>
+      </div>
+      <div id="timerVal" class="timer">${formatTimer(timerSec)}</div>
+      <div class="row">
+        <button id="timerBtn" class="primary" onclick="toggleTimer()">${timerInt ? 'Pausar' : 'Iniciar'}</button>
+        <button onclick="resetTimer()">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="block"><div class="b-title">Bloque A</div><div class="b-body">${escapeHtml(w.blockA)}</div></div>
+      <div class="block"><div class="b-title">Bloque B</div><div class="b-body">${escapeHtml(w.blockB)}</div></div>
+      <div class="block"><div class="b-title">Bloque C</div><div class="b-body">${escapeHtml(w.blockC)}</div></div>
+      <div class="block"><div class="b-title">Bloque D</div><div class="b-body">${escapeHtml(w.blockD)}</div></div>
+      ${w.coachNotes ? `<div class="block" style="border-left-color:var(--warn);"><div class="b-title" style="color:var(--warn);">Notas del Coach</div><div class="b-body">${escapeHtml(w.coachNotes)}</div></div>` : ''}
+    </div>
+
+    ${!isCoach ? `
+      <div class="card">
+        <h3>Feedback RPE (1–10)</h3>
+        <p>¿Cómo de dura ha sido la sesión hoy?</p>
+        <div class="rpe-grid">
+          ${[1,2,3,4,5,6,7,8,9,10].map(n =>
+            `<button class="rpe-btn ${currentRpe === n ? 'active' : ''}" onclick="setRpe('${w.id}', ${n})">${n}</button>`
+          ).join('')}
+        </div>
+        <textarea id="athleteNote" placeholder="Tus notas de la sesión (pesos, sensaciones...)">${escapeHtml(currentNote)}</textarea>
+        <div class="row">
+          <button class="primary" onclick="markCompleted('${w.id}')">Completada</button>
+          <button onclick="saveAthleteNote('${w.id}')">Guardar nota</button>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function ensureComp(athleteId, workoutId) {
+  if (!state.completions[athleteId]) state.completions[athleteId] = {};
+  if (!state.completions[athleteId][workoutId]) {
+    state.completions[athleteId][workoutId] = { completedAt: null, rpe: 0, note: '', unlockedByCoach: false };
+  }
+  return state.completions[athleteId][workoutId];
+}
+
+function setRpe(workoutId, rpe) {
+  const c = ensureComp(session.id, workoutId);
+  c.rpe = rpe;
+  sbPush();
+  renderHoy();
+}
+
+function saveAthleteNote(workoutId) {
+  const c = ensureComp(session.id, workoutId);
+  c.note = document.getElementById('athleteNote').value.trim();
+  sbPush();
+  alert('Nota guardada.');
+}
+
+function markCompleted(workoutId) {
+  const c = ensureComp(session.id, workoutId);
+  const noteEl = document.getElementById('athleteNote');
+  if (noteEl) c.note = noteEl.value.trim();
+  if (!c.completedAt) c.completedAt = Date.now();
+  c.unlockedByCoach = false;
+  sbPush();
+  alert('Sesión marcada como completada. Se bloqueará automáticamente en 6 horas.');
+  renderHoy();
+}
+
+/* === RENDER: SEMANA (TITULARES) === */
+function renderSemana() {
+  const container = document.getElementById('tab-semana');
+  const list = getSortedWorkouts();
+  const isCoach = session.role === 'coach';
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card"><p>No hay entrenamientos registrados.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="card">
+      <h3>Resumen semanal / Histórico</h3>
+      <p>Titulares de las sesiones cargadas.</p>
+    </div>
+    ${list.map(w => {
+      let badge = `<span class="badge open">Disponible</span>`;
+      if (!isCoach) {
+        const comp = getCompletion(session.id, w.id);
+        const lock = isLockedForAthlete(session.id, w.id);
+        if (lock.locked) badge = `<span class="badge lock">Bloqueada (6h)</span>`;
+        else if (comp && comp.completedAt) badge = `<span class="badge ok">Completada</span>`;
+      }
+      return `
+        <div class="card">
+          <div class="between">
+            <div>
+              <div class="small-muted">${escapeHtml(w.date)}</div>
+              <h3 style="margin:4px 0;">${escapeHtml(w.title)}</h3>
+              <p style="margin:0;">${escapeHtml(w.subtitle || w.blockA)}</p>
+            </div>
+            <div style="text-align:right;">
+              ${badge}<br/>
+              <button class="small" style="margin-top:8px;" onclick="openWorkout('${w.id}')">Abrir</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function openWorkout(workoutId) {
+  selectedWorkoutId = workoutId;
+  switchTab('hoy');
+}
+
+/* === RENDER: ATLETAS (COACH) === */
+function renderAtletas() {
+  const container = document.getElementById('tab-atletas');
+  const activeW = getActiveWorkout();
+
+  container.innerHTML = `
+    <div class="card">
+      <h3>Añadir atleta</h3>
+      <input id="newAthName" placeholder="Nombre del atleta" />
+      <input id="newAthPin" type="text" inputmode="numeric" placeholder="PIN / contraseña (ej. 2222)" />
+      <button class="primary" onclick="addAthlete()">Guardar atleta</button>
+    </div>
+    ${state.athletes.map(a => {
+      const comps = state.completions[a.id] || {};
+      const activeComp = activeW ? comps[activeW.id] : null;
+      const lockInfo = activeW ? isLockedForAthlete(a.id, activeW.id) : { locked: false };
+      return `
+        <div class="card">
+          <div class="between">
+            <div>
+              <h3>${escapeHtml(a.name)}</h3>
+              <div class="small-muted">PIN: <b>${escapeHtml(a.pin)}</b></div>
+            </div>
+            <button class="danger small" onclick="deleteAthlete('${a.id}')">Eliminar</button>
+          </div>
+          ${activeW ? `
+            <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+              <div class="small-muted">Sesión activa (${escapeHtml(activeW.title)}):</div>
+              <div class="row" style="margin-top:6px;">
+                <span class="badge ${activeComp && activeComp.completedAt ? (lockInfo.locked ? 'lock' : 'ok') : 'open'}">
+                  ${activeComp && activeComp.completedAt ? (lockInfo.locked ? 'Bloqueada' : 'Completada') : 'Pendiente'}
+                </span>
+                ${activeComp && activeComp.rpe ? `<span class="pill">RPE ${activeComp.rpe}</span>` : ''}
+                ${activeComp && activeComp.completedAt ? `<button class="small ok" onclick="coachUnlock('${a.id}', '${activeW.id}')">Desbloquear</button>` : ''}
+              </div>
+              ${activeComp && activeComp.note ? `<p style="margin-top:8px; color:var(--text);">"${escapeHtml(activeComp.note)}"</p>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function addAthlete() {
+  const name = document.getElementById('newAthName').value.trim();
+  const pin = document.getElementById('newAthPin').value.trim();
+  if (!name || !pin) return alert('Introduce nombre y PIN.');
+  state.athletes.push({ id: 'ath_' + Date.now(), name, pin });
+  sbPush();
+  renderAtletas();
+}
+
+function deleteAthlete(id) {
+  if (!confirm('¿Eliminar este atleta?')) return;
+  state.athletes = state.athletes.filter(a => a.id !== id);
+  delete state.completions[id];
+  sbPush();
+  renderAtletas();
+}
+
+function coachUnlock(athleteId, workoutId) {
+  const c = ensureComp(athleteId, workoutId);
+  c.unlockedByCoach = true;
+  sbPush();
+  renderAtletas();
+}
+
+/* === RENDER: BLOQUES / ENTRENAMIENTOS (COACH) === */
+function renderBloques() {
+  const container = document.getElementById('tab-bloques');
+  const today = new Date().toISOString().slice(0, 10);
+  const w = getActiveWorkout();
+
+  container.innerHTML = `
+    <div class="card">
+      <h3>Subir / Crear nuevo entrenamiento</h3>
+      <input id="nwDate" type="date" value="${today}" />
+      <input id="nwTitle" placeholder="Título (ej. Fuerza + Metcon)" />
+      <input id="nwSub" placeholder="Titular breve para la vista semanal" />
+      <textarea id="nwA" placeholder="Bloque A"></textarea>
+      <textarea id="nwB" placeholder="Bloque B"></textarea>
+      <textarea id="nwC" placeholder="Bloque C"></textarea>
+      <textarea id="nwD" placeholder="Bloque D"></textarea>
+      <textarea id="nwNotes" placeholder="Notas del Coach"></textarea>
+      <button class="primary" onclick="createWorkout()">Publicar entrenamiento</button>
+    </div>
+
+    ${w ? `
+      <div class="card highlight">
+        <h3>Editar sesión seleccionada (${escapeHtml(w.date)})</h3>
+        <input id="ewDate" type="date" value="${escapeHtml(w.date)}" />
+        <input id="ewTitle" value="${escapeHtml(w.title)}" placeholder="Título" />
+        <input id="ewSub" value="${escapeHtml(w.subtitle || '')}" placeholder="Titular breve" />
+        <textarea id="ewA" placeholder="Bloque A">${escapeHtml(w.blockA)}</textarea>
+        <textarea id="ewB" placeholder="Bloque B">${escapeHtml(w.blockB)}</textarea>
+        <textarea id="ewC" placeholder="Bloque C">${escapeHtml(w.blockC)}</textarea>
+        <textarea id="ewD" placeholder="Bloque D">${escapeHtml(w.blockD)}</textarea>
+        <textarea id="ewNotes" placeholder="Notas del Coach">${escapeHtml(w.coachNotes || '')}</textarea>
+        <div class="row">
+          <button class="primary" onclick="saveWorkoutEdit('${w.id}')">Guardar cambios</button>
+          <button class="danger" onclick="deleteWorkout('${w.id}')">Borrar</button>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function createWorkout() {
+  const w = {
+    id: 'w_' + Date.now(),
+    date: document.getElementById('nwDate').value || new Date().toISOString().slice(0, 10),
+    title: document.getElementById('nwTitle').value.trim() || 'Entrenamiento',
+    subtitle: document.getElementById('nwSub').value.trim(),
+    blockA: document.getElementById('nwA').value.trim(),
+    blockB: document.getElementById('nwB').value.trim(),
+    blockC: document.getElementById('nwC').value.trim(),
+    blockD: document.getElementById('nwD').value.trim(),
+    coachNotes: document.getElementById('nwNotes').value.trim()
+  };
+  state.workouts.push(w);
+  selectedWorkoutId = w.id;
+  sbPush();
+  alert('Entrenamiento publicado.');
+  renderBloques();
+}
+
+function saveWorkoutEdit(id) {
+  const w = state.workouts.find(x => x.id === id);
+  if (!w) return;
+  w.date = document.getElementById('ewDate').value;
+  w.title = document.getElementById('ewTitle').value.trim();
+  w.subtitle = document.getElementById('ewSub').value.trim();
+  w.blockA = document.getElementById('ewA').value.trim();
+  w.blockB = document.getElementById('ewB').value.trim();
+  w.blockC = document.getElementById('ewC').value.trim();
+  w.blockD = document.getElementById('ewD').value.trim();
+  w.coachNotes = document.getElementById('ewNotes').value.trim();
+  sbPush();
+  alert('Cambios guardados en la nube.');
+}
+
+function deleteWorkout(id) {
+  if (!confirm('¿Borrar este entrenamiento?')) return;
+  state.workouts = state.workouts.filter(x => x.id !== id);
+  selectedWorkoutId = null;
+  sbPush();
+  renderBloques();
+}
+
+/* === RENDER: AJUSTES (COACH) === */
+function renderAjustes() {
+  const container = document.getElementById('tab-ajustes');
+  container.innerHTML = `
+    <div class="card">
+      <h3>PIN de Coach</h3>
+      <p>Tu código actual para entrar como entrenador.</p>
+      <input id="newCoachPin" type="text" inputmode="numeric" value="${escapeHtml(state.coachPin)}" />
+      <button class="primary" onclick="updateCoachPin()">Actualizar PIN</button>
+    </div>
+    <div class="card">
+      <h3>Sincronización</h3>
+      <p>Los datos se guardan automáticamente en Supabase (tabla <code>plan_b_state</code>).</p>
+      <div class="row">
+        <button onclick="sbPull()">Recargar desde la nube</button>
+        <button onclick="sbPush()">Forzar guardado</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateCoachPin() {
+  const pin = document.getElementById('newCoachPin').value.trim();
+  if (!pin) return alert('El PIN no puede estar vacío.');
+  state.coachPin = pin;
+  sbPush();
+  alert('PIN de Coach actualizado.');
+}
+
+/* === RENDER GLOBAL === */
+function renderAll() {
+  const loginView = document.getElementById('loginView');
+  const appView = document.getElementById('appView');
+
+  if (!session) {
+    loginView.classList.remove('hidden');
+    appView.classList.add('hidden');
+    renderLoginUsers();
+    return;
+  }
+
+  loginView.classList.add('hidden');
+  appView.classList.remove('hidden');
+  document.getElementById('rolePill').textContent = session.role === 'coach' ? 'Coach' : session.name;
+  switchTab(activeTab);
+}
+
+sbPull();
+</script>
 </body>
 </html>
