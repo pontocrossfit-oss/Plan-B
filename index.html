@@ -1046,43 +1046,18 @@ async function installPWA() {
       </div>
     `;
 
-    container.querySelectorAll('.wa-btn[data-step]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (s.locked) return;
-        const step = btn.getAttribute('data-step');
-        const id = btn.getAttribute('data-id');
 
-        if (step === 'A') {
-          saveWarmupState({ a: id, b: null, c: null, d: null, locked: false });
-        } else if (step === 'B') {
-          saveWarmupState({ a: s.a, b: id, c: null, d: null, locked: false });
-        } else if (step === 'C') {
-          const allowedD = WARMUP_RULES.cToD[id] || [];
-          const dId = allowedD.length ? pickRandom(allowedD) : null;
-          const next = { a: s.a, b: s.b, c: id, d: dId, locked: false };
-          saveWarmupState(next);
-          if (dId) appendHistory(next);
-        }
-        window.renderWarmupABCD();
-      });
-    });
+window.selectWarmupA = selectWarmupA;
+window.selectWarmupB = selectWarmupB;
+window.selectWarmupC = selectWarmupC;
+window.resetWarmupAbcd = resetWarmupAbcd;
+window.renderWarmupAbcd = renderWarmupAbcd;
 
-    const lockBtn = document.getElementById('wa-lock-btn');
-    if (lockBtn) {
-      lockBtn.addEventListener('click', () => {
-        saveWarmupState({ ...s, locked: true });
-        window.renderWarmupABCD();
-      });
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => window.renderWarmupABCD());
-  } else {
-    window.renderWarmupABCD();
-  }
-})();
-  setInterval(() => { const box = document.getElementById('warmup-abcd-box'); if (!box || typeof window.renderWarmupABCD !== 'function') return; if (!box.dataset.abcdReady || !box.children.length) { window.renderWarmupABCD(); box.dataset.abcdReady = '1'; } }, 1500);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => window.renderWarmupAbcd());
+} else {
+  window.renderWarmupAbcd();
+}
 </script>
 </body>
 </html>
