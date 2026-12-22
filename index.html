@@ -1088,6 +1088,7 @@ async function installPWA() {
     window.renderWarmupABCD();
   }
 })();
+  setInterval(() => { if (document.getElementById('warmup-abcd-box') && typeof window.renderWarmupABCD === 'function') window.renderWarmupABCD(); }, 1500);
 </script>
 </body>
 </html>
