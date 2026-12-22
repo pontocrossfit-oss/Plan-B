@@ -468,6 +468,7 @@ function resetTimer() {
 function renderHoy() {
   const container = document.getElementById('tab-hoy');
   const w = getActiveWorkout();
+  if (container && !document.getElementById('warmup-abcd-box')) { const d = document.createElement('div'); d.id = 'warmup-abcd-box'; container.prepend(d); }
   if (!w) {
     container.innerHTML = `<div class="card"><h3>Sin entrenamientos</h3><p>Aún no hay sesiones creadas.</p></div>`;
     return;
