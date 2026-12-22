@@ -522,22 +522,16 @@ function renderHoy() {
   <div class="card">
   <div class="between" style="margin-bottom:8px;">
     <div class="b-title" style="margin:0;">Calentamiento ABCD</div>
-    <span class="small">${['A','B','C','D'].filter(l => localStorage.getItem('planb_abcd_' + w.id + '_' + l) === '1').length}/4</span>
-  </div>
-  ${['A','B','C','D'].map((ltr) => {
-    const text = (w['block' + ltr] || '').trim();
-    if (!text) return '';
-    const checked = localStorage.getItem('planb_abcd_' + w.id + '_' + ltr) === '1';
-    return `
-      <label class="block" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
-        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAbcdBlock('${escapeHtml(w.id)}','${ltr}',this.checked)" />
-        <div>
-          <div class="b-title">Bloque ${ltr}</div>
-          <div style="${checked ? 'text-decoration:line-through;opacity:.7;' : ''}">${escapeHtml(text)}</div>
-        </div>
-      </label>
-    `;
-  }).join('')}
+${['A','B','C','D'].map(ltr => {
+  const text = (w['block' + ltr] || '').trim();
+  if (!text) return '';
+  return `
+    <div class="block" style="display:flex;flex-direction:column;gap:4px;">
+      <div class="b-title">BLOQUE ${ltr}</div>
+      <div>${escapeHtml(text)}</div>
+    </div>
+  `;
+}).join('')}
   ${w.coachNotes ? `<div class="block" style="margin-top:8px;"><div class="b-title">Notas del coach</div>${escapeHtml(w.coachNotes)}</div>` : ''}
 </div>
 
