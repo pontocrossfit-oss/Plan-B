@@ -1088,7 +1088,7 @@ async function installPWA() {
     window.renderWarmupABCD();
   }
 })();
-  setInterval(() => { if (document.getElementById('warmup-abcd-box') && typeof window.renderWarmupABCD === 'function') window.renderWarmupABCD(); }, 1500);
+  setInterval(() => { const box = document.getElementById('warmup-abcd-box'); if (!box || typeof window.renderWarmupABCD !== 'function') return; if (!box.dataset.abcdReady || !box.children.length) { window.renderWarmupABCD(); box.dataset.abcdReady = '1'; } }, 1500);
 </script>
 </body>
 </html>
